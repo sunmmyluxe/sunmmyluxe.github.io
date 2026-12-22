@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="theme-color" content="#07140c"/>
+<title>My Profile | Sunmmy Luxe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Inter:wght@400;500;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css"/>
+<script>document.documentElement.classList.add('js')</script>
+<style>
+section.pf{content-visibility:visible;padding:44px 0 70px}
+.pf h1{font-size:clamp(30px,5vw,44px);text-align:center;margin-bottom:6px}
+.pf .sub{text-align:center;color:#d8cec2;margin-bottom:30px}
+.gate{max-width:460px;margin:0 auto;padding:34px 24px;text-align:center}
+.gate p{color:#d8cec2;margin:10px 0 18px}
+.me{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;padding:26px;margin-bottom:18px}
+.av{position:relative;width:120px;height:120px}
+.av .pic,.av .ini{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid var(--gold);box-shadow:0 0 36px var(--glow);font-size:46px}
+.av::before{content:'';position:absolute;inset:-8px;border-radius:50%;border:1.5px dashed var(--gold);animation:spin 30s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cam{position:absolute;right:-2px;bottom:-2px;width:38px;height:38px;border-radius:50%;border:2px solid #0d2216;background:var(--gold);color:#0d2216;cursor:pointer;display:grid;place-items:center}
+.cam svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.info label{display:block;font-size:13px;color:#b8ada0;margin:0 0 6px}
+.nrow{display:flex;gap:10px;margin-bottom:12px}
+.em{font-size:14px;color:#d8cec2;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.bdg{padding:2px 10px;border-radius:20px;font-size:12px;font-weight:600}
+.bdg.ok{background:rgba(74,222,128,.15);color:#8cf0b0;border:1px solid rgba(74,222,128,.4)}
+.bdg.no{background:rgba(245,183,168,.15);color:var(--peach);border:1px solid rgba(245,183,168,.4)}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.quick .btn{width:100%;padding:14px 10px}
+.msg{margin-top:10px;font-size:13px;min-height:18px}
+.msg.ok{color:#8cf0b0}.msg.err{color:#ffb3b6}
+.bk{padding:28px 24px}
+.bk h2{font-size:28px;margin-bottom:4px}
+.bk .sub{text-align:left;margin-bottom:20px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fg .full{grid-column:1/-1}
+.fg label{display:block;font-size:13px;color:#b8ada0;margin-bottom:6px}
+.price{grid-column:1/-1;padding:18px;border-radius:18px;border:1px solid var(--gold);background:linear-gradient(160deg,rgba(31,90,56,.6),rgba(15,36,24,.8));text-align:center}
+.price b{display:block;font:800 32px 'Playfair Display',serif;color:var(--gold)}
+.price small{color:#d8cec2}
+@media(max-width:700px){.me{grid-template-columns:1fr;justify-items:center;text-align:center}.nrow{flex-direction:column}.em{justify-content:center}.quick{grid-template-columns:repeat(2,1fr)}.fg{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<section class="pf"><div class="wrap">
+ <div id="gate" class="card gate rv"><h1 style="font-size:30px">My profile</h1><p>Sign in to see your profile, manage your orders and book a session.</p><button class="btn" data-auth="in">Sign in</button> <button class="btn o" data-auth="up">Create account</button></div>
+
+ <div id="pfWrap" hidden>
+  <h1>My profile</h1><p class="sub">Your details, your chats with Diva, and your bookings.</p>
+  <div class="card me">
+   <div class="av" id="av"></div>
+   <div class="info">
+    <label for="nm">Your name</label>
+    <div class="nrow"><input class="fld" id="nm" maxlength="60" placeholder="Your name"/><button class="btn" id="saveN">Save</button></div>
+    <div class="em"><span id="em"></span><span class="bdg" id="vb"></span><a class="lk" id="vRe" style="cursor:pointer;color:var(--gold);text-decoration:underline" hidden>Resend verification</a></div>
+    <input type="file" id="file" accept="image/*" hidden/>
+    <div class="msg" id="pMsg"></div>
+   </div>
+  </div>
+  <div class="quick">
+   <button class="btn" id="qChat">Chat with Diva</button><button class="btn" id="qCall">Call Diva</button>
+   <a class="btn o" href="orders.html">My orders</a><button class="btn o" id="qOut">Sign out</button>
+  </div>
+
+  <div class="card bk" id="book">
+   <h2>Book a session</h2><p class="sub">Choose what you want, see the price, and send it. Sunmmy reaches out to you shortly.</p>
+   <form id="bf" action="https://formspree.io/f/maejpzyb" method="POST" class="fg">
+    <input type="hidden" name="_subject" value="New booking request from the Sunmmy Luxe website"/>
+    <input type="hidden" name="estimate" id="est"/>
+    <div><label for="bn">Full name</label><input class="fld" id="bn" name="name" required/></div>
+    <div><label for="be">Email</label><input class="fld" id="be" type="email" name="email" required/></div>
+    <div><label for="bp">Phone or WhatsApp number</label><input class="fld" id="bp" type="tel" name="phone" placeholder="+234" required/></div>
+    <div><label for="bd">Preferred date</label><input class="fld" id="bd" type="date" name="date" required/></div>
+    <div class="full"><label for="bs">What would you like?</label><select class="fld" id="bs" name="service" required></select></div>
+    <div class="full"><label for="bl">Where?</label><select class="fld" id="bl" name="location"><option value="Studio">Studio (walk-in)</option><option value="Home service, Mainland">Home service, Mainland (from ₦40,000)</option><option value="Home service, Island">Home service, Island (from ₦60,000)</option></select></div>
+    <div class="price" id="pr"><small>Choose a service to see the price</small></div>
+    <div class="full"><label for="bnote">Details (occasion, outfit colour, address for home service)</label><textarea class="fld" id="bnote" name="notes" placeholder="Tell us about your event"></textarea></div>
+    <div class="full"><button class="btn full" id="bsub">Send booking request</button><div class="msg" id="bMsg"></div></div>
+   </form>
+  </div>
+ </div>
+</div></section>
+</main>
+
+<script type="module">
+import { SL } from './site.js';
+import { updateProfile, sendEmailVerification, signOut } from "https://www.gstatic.com/firebasejs/10.12.4/firebase-auth.js";
+import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.4/firebase-firestore.js";
+const $ = id => document.getElementById(id), db = getFirestore(SL.app);
+const say = (id, t, ok) => { const m = $(id); m.textContent = t || ''; m.className = 'msg' + (t ? (ok ? ' ok' : ' err') : ''); };
+const CAM = '<svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+
+function showAv(u){
+  const p = SL.photoOf(u), n = (u.displayName || u.email || 'A')[0].toUpperCase();
+  $('av').innerHTML = (p ? `<img class="pic" src="${p}" alt="Your photo"/>` : `<div class="ini">${n.replace(/[<&]/g,'')}</div>`) + `<button class="cam" id="camBtn" aria-label="Change photo">${CAM}</button>`;
+  $('camBtn').onclick = () => $('file').click();
+}
+function render(u){
+  showAv(u); $('nm').value = u.displayName || ''; $('em').textContent = u.email || '';
+  const v = u.emailVerified; $('vb').textContent = v ? 'Verified' : 'Not verified'; $('vb').className = 'bdg ' + (v ? 'ok' : 'no'); $('vRe').hidden = v;
+  if(!$('bn').value) $('bn').value = u.displayName || ''; if(!$('be').value) $('be').value = u.email || '';
+}
+SL.onUser(async u => {
+  $('gate').hidden = !!u; $('pfWrap').hidden = !u; if(!u) return; render(u);
+  try{ const s = await getDoc(doc(db, 'users', u.uid)); const d = s.exists() ? s.data() : null;
+    if(d && d.photo && !localStorage.getItem('sl_photo_' + u.uid)){ localStorage.setItem('sl_photo_' + u.uid, d.photo); showAv(u); SL.paint(); } }catch(e){}
+});
+$('saveN').onclick = async () => {
+  const u = SL.auth.currentUser, n = $('nm').value.trim(); if(!u || !n) return say('pMsg', 'Please enter a name.');
+  $('saveN').disabled = true;
+  try{ await updateProfile(u, {displayName: n}); try{ await setDoc(doc(db, 'users', u.uid), {name:n, email:u.email, updated:Date.now()}, {merge:true}); }catch(e){} SL.paint(); render(u); say('pMsg', 'Name saved.', true); }
+  catch(e){ say('pMsg', 'Could not save. Please try again.'); }
+  $('saveN').disabled = false;
+};
+$('file').onchange = e => {
+  const f = e.target.files[0], u = SL.auth.currentUser; if(!f || !u) return;
+  const img = new Image(); img.onload = async () => {
+    const c = document.createElement('canvas'); c.width = c.height = 240; const x = c.getContext('2d'), s = Math.min(img.width, img.height);
+    x.drawImage(img, (img.width - s)/2, (img.height - s)/2, s, s, 0, 0, 240, 240);
+    const d = c.toDataURL('image/jpeg', .82); localStorage.setItem('sl_photo_' + u.uid, d); showAv(u); SL.paint(); say('pMsg', 'Photo updated.', true);
+    try{ await setDoc(doc(db, 'users', u.uid), {photo:d, name:u.displayName || '', email:u.email, updated:Date.now()}, {merge:true}); }catch(err){ say('pMsg', 'Photo updated on this device. Cloud save needs Firestore enabled.', true); }
+  };
+  img.onerror = () => say('pMsg', 'That image could not be read.'); img.src = URL.createObjectURL(f);
+};
+$('vRe').onclick = async () => { try{ await sendEmailVerification(SL.auth.currentUser); say('pMsg', 'Verification link sent. Check your inbox.', true); }catch(e){ say('pMsg', 'Please wait a moment before resending.'); } };
+$('qChat').onclick = () => SL.openChat(); $('qCall').onclick = () => SL.openCall();
+$('qOut').onclick = async () => { await signOut(SL.auth); location.href = 'index.html'; };
+
+/* booking: service dropdown, live price, Formspree */
+const SERV = [
+ ['Makeup glam', [['Nude / Simple Glam',18000],['Editorial Glam',20000],['Owambe Glam',25000],['Birthday Glam',35000],['Touch-Up Refresh',15000],['Gele Styling (₦7,000 to ₦10,000)',7000,'from']]],
+ ['Add-ons', [['Professional Photo Editing',6000,'from'],['Two Transition Videos',10000],['1 Minute Highlight Video',25000]]],
+ ['Custom work', [['Bridal and Court Wedding Glam',0,'quote'],['Beading and Custom Outfit',0,'quote']]]];
+$('bs').innerHTML = '<option value="" disabled selected>Select a service</option>' + SERV.map(g => `<optgroup label="${g[0]}">${g[1].map(s => `<option value="${s[0]}" data-p="${s[1]}" data-t="${s[2] || ''}">${s[0]}</option>`).join('')}</optgroup>`).join('');
+const naira = n => '₦' + Math.round(n).toLocaleString('en-NG'), FEE = {'Studio':0,'Home service, Mainland':40000,'Home service, Island':60000};
+function price(){
+  const o = $('bs').selectedOptions[0], pr = $('pr'); if(!o || !o.dataset.p){ pr.innerHTML = '<small>Choose a service to see the price</small>'; $('est').value = ''; return; }
+  const fee = FEE[$('bl').value] || 0;
+  if(o.dataset.t === 'quote'){ pr.innerHTML = '<b>On request</b><small>Sunmmy will send you a quote after you submit.</small>'; $('est').value = 'Quote on request'; return; }
+  const tot = +o.dataset.p + fee, from = o.dataset.t === 'from' || fee > 0;
+  pr.innerHTML = `<small>Estimated total</small><b>${from ? 'From ' : ''}${naira(tot)}</b><small>70% deposit to confirm: ${naira(tot * .7)}. Sunmmy confirms the final price and your date.</small>`;
+  $('est').value = `${from ? 'From ' : ''}${naira(tot)} (deposit ${naira(tot * .7)})`;
+}
+$('bs').onchange = price; $('bl').onchange = price;
+$('bd').min = new Date().toISOString().slice(0, 10);
+$('bf').onsubmit = async e => {
+  e.preventDefault(); const f = e.target; $('bsub').disabled = true; say('bMsg', 'Sending...');
+  try{ const r = await fetch(f.action, {method:'POST', body:new FormData(f), headers:{Accept:'application/json'}});
+    if(!r.ok) throw 0; say('bMsg', 'Request sent! Sunmmy will reach out to you shortly.', true); f.reset(); price(); render(SL.auth.currentUser); }
+  catch(err){ say('bMsg', 'Could not send. Please try again or message us on WhatsApp ' + SL.PHONE + '.'); }
+  $('bsub').disabled = false;
+};
+SL.watch();
+</script>
+</body>
+</html>
