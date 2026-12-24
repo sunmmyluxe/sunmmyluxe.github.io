@@ -409,7 +409,8 @@ var t=setTimeout(end,4100);document.getElementById('skip').onclick=function(){cl
   <button class="btn full" id="rs">Send request</button><div class="amsg" id="rm"></div>
  </form>
 </div></div>
-
+ 
+<script type="module" src="fix.js"></script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.4/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, sendEmailVerification, updateProfile, signOut, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.4/firebase-auth.js";
