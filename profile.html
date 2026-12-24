@@ -115,7 +115,7 @@ footer a:hover{color:var(--gold)}
 .alogo{width:78px;height:78px;margin:0 auto 14px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);box-shadow:0 0 30px var(--glow)}
 .auth h2{font-size:27px;margin-bottom:6px}.auth p.sub{color:#d3c9bd;font-size:14px;margin-bottom:16px}
 .auth .view{display:none;text-align:left}
-.auth[data-v=in] .v-in,.auth[data-v=up] .v-up,.auth[data-v=forgot] .v-forgot,.auth[data-v=verify] .v-verify{display:block}
+.auth[data-st=in] .v-in,.auth[data-st=up] .v-up,.auth[data-st=forgot] .v-forgot,.auth[data-st=verify] .v-verify{display:block}
 .auth h2,.auth p.sub{text-align:center}
 .auth form{display:grid;gap:10px}
 .auth .gg{width:100%}
@@ -340,7 +340,7 @@ var t=setTimeout(end,4100);document.getElementById('skip').onclick=function(){cl
    <div class="info">
     <label for="nm">Your name</label>
     <div class="nrow"><input class="fld" id="nm" maxlength="60" placeholder="Your name"/><button class="btn" id="saveN">Save</button></div>
-    <div class="em"><span id="em"></span><span class="bdg" id="vb"></span><a id="vRe" style="cursor:pointer;color:var(--gold);text-decoration:underline" hidden>Resend verification</a></div>
+    <div class="em"><span id="em"></span><span class="bdg" id="vb"></span><a id="pvRe" style="cursor:pointer;color:var(--gold);text-decoration:underline" hidden>Resend verification</a></div>
     <input type="file" id="file" accept="image/*" hidden/>
     <div class="msg" id="pMsg"></div>
    </div>
@@ -446,7 +446,7 @@ ${PROFILE ? '' : `<footer><div class="wrap">
  </div>
 </div>
 
-<div class="modal" id="authM"><div class="mbox auth" id="authBox" data-v="in">
+<div class="modal" id="authM"><div class="mbox auth" id="authBox" data-st="in">
  <button class="x" data-close aria-label="Close">×</button>
  <img class="alogo" src="${LOGO}" alt="Sunmmy Luxe"/>
  <div class="view v-in"><h2>Welcome back</h2><p class="sub">Sign in to your Sunmmy Luxe account.</p>
@@ -471,7 +471,7 @@ function gIcon(){ return '<svg width="18" height="18" viewBox="0 0 48 48"><path 
 
 /* ============ auth ============ */
 const AB = $('authBox');
-const view = v => { AB.dataset.v = v; amsg(''); };
+const view = v => { AB.dataset.st = v; amsg(''); };
 function amsg(t, ok){ const m = $('aMsg'); m.textContent = t || ''; m.className = 'amsg' + (t ? (ok ? ' ok' : ' err') : ''); }
 function closeModals(){ document.querySelectorAll('.modal.open').forEach(m => m.classList.remove('open')); document.documentElement.classList.remove('modal-open'); }
 function openAuth(v){ view(v || 'in'); $('authM').classList.add('open'); document.documentElement.classList.add('modal-open'); }
@@ -689,7 +689,7 @@ function showAv(u){
 }
 function render(u){
   showAv(u); $('nm').value = u.displayName || ''; $('em').textContent = u.email || '';
-  const v = u.emailVerified; $('vb').textContent = v ? 'Verified' : 'Not verified'; $('vb').className = 'bdg ' + (v ? 'ok' : 'no'); $('vRe').hidden = v;
+  const v = u.emailVerified; $('vb').textContent = v ? 'Verified' : 'Not verified'; $('vb').className = 'bdg ' + (v ? 'ok' : 'no'); $('pvRe').hidden = v;
   if(!$('bn').value) $('bn').value = u.displayName || ''; if(!$('be').value) $('be').value = u.email || '';
 }
 
@@ -727,7 +727,7 @@ $('file').onchange = e => {
   };
   img.onerror = () => say('pMsg', 'That image could not be read.'); img.src = URL.createObjectURL(f);
 };
-$('vRe').onclick = async () => { try{ await sendEmailVerification(auth.currentUser); say('pMsg', 'Verification link sent. Check your inbox.', true); }catch(e){ say('pMsg', 'Please wait a moment before resending.'); } };
+$('pvRe').onclick = async () => { try{ await sendEmailVerification(auth.currentUser); say('pMsg', 'Verification link sent. Check your inbox.', true); }catch(e){ say('pMsg', 'Please wait a moment before resending.'); } };
 $('qChat').onclick = () => SL.openChat(); $('qCall').onclick = () => SL.openCall();
 
 /* ---- booking: service dropdown, live price, Formspree, then saved to My orders ---- */
