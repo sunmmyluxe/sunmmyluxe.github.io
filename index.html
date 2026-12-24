@@ -8,12 +8,12 @@
 <meta name="description" content="Sunmmy Luxe is home to jewelry, accessories and makeup alongside beading. Shop, book a session, or talk to Diva AI."/>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Inter:wght@400;500;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
-<script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('sl_intro'))document.documentElement.classList.add('nointro')}catch(e){}</script>
+<script>document.documentElement.classList.add('js')</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--bg:#07140c;--card:#0f2418;--gold:#e6c889;--peach:#f5b7a8;--rose:#f08fa5;--cream:#fdf6ef;--glow:rgba(230,200,137,.38)}
 html,body{max-width:100%;overflow-x:clip}
-html{scroll-behavior:smooth;scroll-padding-top:76px;background:var(--bg);-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;scroll-padding-top:76px;background:var(--bg)}
 body{color:var(--cream);font:16px/1.6 'Inter',sans-serif;position:relative}
 img,svg{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
@@ -21,7 +21,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 h1,h2,h3{font-family:'Playfair Display',serif;line-height:1.15}
 [hidden]{display:none!important}
 .wrap{width:100%;max-width:1100px;margin:0 auto;padding:0 18px}
-section{padding:68px 0;position:relative}
+section{padding:68px 0;position:relative;content-visibility:auto;contain-intrinsic-size:auto 640px}
 .head{text-align:center;max-width:640px;margin:0 auto 36px}
 .head h2{font-size:clamp(28px,5vw,44px);margin-bottom:10px;position:relative;padding-bottom:14px}
 .head h2::after{content:'';position:absolute;left:50%;bottom:0;width:80px;height:3px;margin-left:-40px;border-radius:3px;background:linear-gradient(90deg,var(--rose),var(--gold));transform:scaleX(0);transition:transform 1s .3s}
@@ -67,7 +67,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px
 .drawer a{display:block;padding:14px 0;font:600 19px 'Playfair Display',serif;border-bottom:1px solid rgba(230,200,137,.18)}
 
 /* buttons */
-.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font-weight:600;font-size:15px;padding:13px 26px;border-radius:40px;color:#0d2216;background:linear-gradient(120deg,var(--gold),var(--peach));box-shadow:0 4px 24px var(--glow);transition:transform .25s,box-shadow .25s;touch-action:manipulation}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font-weight:600;font-size:15px;padding:13px 26px;border-radius:40px;color:#0d2216;background:linear-gradient(120deg,var(--gold),var(--peach));box-shadow:0 4px 24px var(--glow);transition:transform .25s,box-shadow .25s}
 .btn::after{content:'';position:absolute;top:0;bottom:0;left:0;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);transform:translateX(-160%) skewX(-20deg);animation:sweep 3.8s ease-in-out infinite}
 @keyframes sweep{0%,55%{transform:translateX(-160%) skewX(-20deg)}100%{transform:translateX(360%) skewX(-20deg)}}
 .btn:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 8px 34px var(--glow)}
@@ -86,11 +86,10 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px
 .fld{width:100%;padding:13px 16px;border-radius:14px;border:1px solid rgba(230,200,137,.4);background:#0b1f14;-webkit-appearance:none;appearance:none;color:#fff;font-size:16px;outline:0;transition:border-color .2s,box-shadow .2s}
 .fld:focus{border-color:var(--gold);box-shadow:0 0 0 3px var(--glow)}
 .fld::placeholder{color:#a9b8ae}
-.fld:-webkit-autofill,.fld:-webkit-autofill:focus{-webkit-text-fill-color:#fff;caret-color:#fff;-webkit-box-shadow:0 0 0 1000px #0b1f14 inset;transition:background-color 9999s}
 select.fld option,select.fld optgroup{color:#111;background:#fff}
 textarea.fld{resize:vertical;min-height:90px}
 
-/* reveal */
+/* reveal: toggled by scroll so it replays forever */
 .js .rv{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
 .js .rv[data-r=l]{transform:translateX(-46px)}.js .rv[data-r=r]{transform:translateX(46px)}.js .rv[data-r=z]{transform:scale(.85)}
 .js .rv.on{opacity:1;transform:none}
@@ -108,15 +107,15 @@ footer a:hover{color:var(--gold)}
 .by small{opacity:.7}
 
 /* modals */
-.modal{display:none;position:fixed;inset:0;z-index:200;background:#07140c;align-items:flex-start;justify-content:center;padding:18px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:manipulation}
+.modal{display:none;position:fixed;inset:0;z-index:100;background:rgba(3,10,6,.98);align-items:flex-start;justify-content:center;padding:18px;overflow-y:auto}
 .modal.open{display:flex}
-.mbox{position:relative;z-index:2;margin:auto;width:100%;max-width:420px;text-align:center;padding:30px 22px;border-radius:26px;border:2px solid var(--gold);background:linear-gradient(170deg,#12331f,#08150e);box-shadow:0 0 70px var(--glow);animation:up .4s cubic-bezier(.2,.9,.3,1.2)}
+.mbox{position:relative;margin:auto;width:100%;max-width:420px;text-align:center;padding:30px 22px;border-radius:26px;border:2px solid var(--gold);background:linear-gradient(170deg,#12331f,#08150e);box-shadow:0 0 70px var(--glow);animation:up .5s cubic-bezier(.2,.9,.3,1.2)}
 @keyframes up{from{opacity:0;transform:translateY(24px) scale(.95)}}
 .x{position:absolute;top:12px;right:14px;width:34px;height:34px;border-radius:50%;border:1px solid var(--gold);background:none;color:var(--gold);cursor:pointer;font-size:18px;z-index:3}
 .alogo{width:78px;height:78px;margin:0 auto 14px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);box-shadow:0 0 30px var(--glow)}
 .auth h2{font-size:27px;margin-bottom:6px}.auth p.sub{color:#d3c9bd;font-size:14px;margin-bottom:16px}
 .auth .view{display:none;text-align:left}
-.auth[data-v=in] .v-in,.auth[data-v=up] .v-up,.auth[data-v=forgot] .v-forgot,.auth[data-v=verify] .v-verify{display:block}
+.auth[data-st=in] .v-in,.auth[data-st=up] .v-up,.auth[data-st=forgot] .v-forgot,.auth[data-st=verify] .v-verify{display:block}
 .auth h2,.auth p.sub{text-align:center}
 .auth form{display:grid;gap:10px}
 .auth .gg{width:100%}
@@ -131,11 +130,6 @@ footer a:hover{color:var(--gold)}
 #lb img{max-width:92vw;max-height:78vh;border-radius:16px;border:2px solid var(--gold);animation:up .4s ease}
 #lb p{margin-top:14px;color:var(--gold);font:italic 600 18px 'Playfair Display',serif}
 
-/* modal-open removes background layers cleanly so forms never flicker, jump, or get blocked */
-html.modal-open{overflow:hidden}
-.modal-open body>*:not(.modal){display:none!important}
-.modal-open *,.modal-open *::before,.modal-open *::after{animation:none!important}
-
 /* call and chat floating buttons: call left hand, chat right hand */
 .fab{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));z-index:60;width:64px;height:64px;border-radius:50%;border:2px solid var(--gold);cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 24px rgba(0,0,0,.5),0 0 24px var(--glow);animation:bob 3.5s ease-in-out infinite}
 .fab::before{content:'';position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--gold);animation:rip 2.6s ease-out infinite}
@@ -149,7 +143,7 @@ html.modal-open{overflow:hidden}
 #pill{display:none;position:fixed;top:72px;left:50%;transform:translateX(-50%);z-index:45;align-items:center;gap:10px;padding:8px 8px 8px 16px;border-radius:30px;background:#0e5f3b;border:1.5px solid #4ade80;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
 #pill span{background:#e5484d;border-radius:20px;padding:5px 12px;font-size:12px}
 
-/* Diva panels */
+/* Diva panels: neutral professional AI look, Times New Roman */
 .panel{display:none;position:fixed;bottom:calc(92px + env(safe-area-inset-bottom));width:400px;height:560px;max-height:calc(100dvh - 170px);z-index:55;flex-direction:column;border-radius:20px;border:1px solid rgba(255,255,255,.14);background:#111318;box-shadow:0 24px 70px rgba(0,0,0,.65);overflow:hidden;overscroll-behavior:contain;font-family:"Times New Roman",Times,serif;color:#ececf1}
 .panel button,.panel textarea{font-family:inherit}
 #chatP{right:14px}#callP{left:14px}
@@ -223,7 +217,20 @@ html.modal-open{overflow:hidden}
 @media(hover:hover){#spot{display:block}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}#fx,#spot{display:none!important}}
 
-/* intro */
+/* login fix: while any popup is open, everything else is hidden and frozen so nothing shows through or flickers */
+html{-webkit-text-size-adjust:100%}
+.modal-open body>*:not(.modal){visibility:hidden!important}
+.modal-open *,.modal-open *::before,.modal-open *::after{animation:none!important}
+.modal{overscroll-behavior:contain}
+
+/* profile page: chat and call open full screen, minimize drops them to half */
+.pfull .fab{display:none}
+.pfull .panel{left:0!important;right:0!important;top:0;bottom:0;width:auto;height:auto;max-height:none;border-radius:0;border:0}
+.pfull .panel.half{top:auto;height:52dvh;border-radius:22px 22px 0 0;border-top:1px solid rgba(255,255,255,.2)}
+.pfull .panel .ph{padding-top:calc(12px + env(safe-area-inset-top))}
+.pfull .panel .pb{width:100%;max-width:860px;margin:0 auto}
+
+/* intro: the brush paints over the logo, then the curtains open */
 #intro{position:fixed;inset:0;z-index:300;display:grid;place-items:center;overflow:hidden;animation:iGone 0s 7s forwards}
 .nointro #intro{display:none}
 @keyframes iGone{to{visibility:hidden;opacity:0;pointer-events:none}}
@@ -252,8 +259,13 @@ html.modal-open{overflow:hidden}
 @keyframes iName{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 #skip{position:absolute;top:calc(16px + env(safe-area-inset-top));right:16px;z-index:3;padding:6px 14px;border-radius:20px;border:1px solid rgba(230,200,137,.5);background:none;color:var(--gold);cursor:pointer;font-size:13px}
 
-/* home page */
-section.hero{padding:46px 0 60px}
+
+.fld:-webkit-autofill,.fld:-webkit-autofill:focus{-webkit-text-fill-color:#fff;caret-color:#fff;-webkit-box-shadow:0 0 0 1000px #0b1f14 inset;transition:background-color 9999s}
+.modal-open .bg,.modal-open #fx,.modal-open #spot,.modal-open .fab,.modal-open #pill{display:none!important}
+html.modal-open{overflow:hidden}
+
+
+section.hero{content-visibility:visible;padding:46px 0 60px}
 .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
 .hero h1{font-size:clamp(34px,6vw,64px);margin-bottom:16px}
 .shine{font-style:italic;background:linear-gradient(100deg,var(--rose),var(--gold),#fff,var(--gold),var(--rose));background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
@@ -352,6 +364,7 @@ section.hero{padding:46px 0 60px}
 .fd .pc{max-width:300px;margin:0 auto}
 }
 @media(max-width:560px){.vids{gap:12px}.rev{gap:12px}.rev button{height:300px}.tile h3{font-size:16px}.tile p{font-size:13px}.tile{padding:8px 8px 16px}}
+
 </style>
 </head>
 <body>
@@ -361,8 +374,8 @@ section.hero{padding:46px 0 60px}
  <div class="stage">
   <div class="lg">
    <div class="lgi"><img src="https://i.postimg.cc/15yMR2mk/gy-Ah-Reibec-GHPMk-Octpka-TD0C40pv-Qj7WRd-Qxg-HA.jpg" alt="Sunmmy Luxe"/><i class="tr a"></i><i class="tr b"></i><i class="tr c"></i></div>
-   <svg class="br" viewBox="0 0 40 96"><defs><linearGradient id="brG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5b7a8"/><stop offset="1" stop-color="#f08fa5"/></linearGradient><linearGradient id="brH" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1c2"/><stop offset=".5" stop-color="#e6c889"/><stop offset="1" stop-color="#a87a2a"/></linearGradient></defs>
-    <path d="M14 50L16 5q4-5 8 0l2 45z" fill="url(#brH)"/><rect x="11" y="48" width="18" height="20" rx="3" fill="#cfd3d8" stroke="#9aa0a8"/><path d="M9 68q11-8 22 0l-5 26q-6 4-12 0z" fill="url(#brG)"/><path d="M14 72l2 18M20 71v21M26 72l-2 18" stroke="#fff" stroke-opacity=".5" stroke-width="1"/></svg>
+   <svg class="br" viewBox="0 0 40 96"><defs><linearGradient id="brG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5b7a8"/><stop offset="1" stop-color="#f08fa5"/></linearGradient></defs>
+    <path d="M14 50L16 5q4-5 8 0l2 45z" fill="url(#gd)"/><rect x="11" y="48" width="18" height="20" rx="3" fill="#cfd3d8" stroke="#9aa0a8"/><path d="M9 68q11-8 22 0l-5 26q-6 4-12 0z" fill="url(#brG)"/><path d="M14 72l2 18M20 71v21M26 72l-2 18" stroke="#fff" stroke-opacity=".5" stroke-width="1"/></svg>
    <span id="sps"></span>
   </div>
   <div class="nm">SUNMMY <span>Luxe</span></div>
@@ -371,13 +384,12 @@ section.hero{padding:46px 0 60px}
 </div>
 
 <script>(function(){var el=document.getElementById('intro');if(!el)return;
-if(document.documentElement.classList.contains('nointro')||(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)){el.remove();return}
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches){el.remove();return}
 document.documentElement.style.overflow='hidden';
 var sp=document.getElementById('sps');for(var i=0;i<12;i++){var s=document.createElement('i'),a=i/12*6.28,d=90+Math.random()*40;s.className='sp';s.style.cssText='--x:'+Math.cos(a)*d+'px;--y:'+Math.sin(a)*d+'px;animation-delay:'+(2.6+Math.random()*.15)+'s';sp.appendChild(s)}
-function end(){try{sessionStorage.setItem('sl_intro','1')}catch(e){}el.classList.add('out');document.documentElement.style.overflow='';setTimeout(function(){el.remove()},1100)}
+function end(){el.classList.add('out');document.documentElement.style.overflow='';setTimeout(function(){el.remove()},1100)}
 var t=setTimeout(end,4100);document.getElementById('skip').onclick=function(){clearTimeout(t);end()};
 })();</script>
-
 <main id="top">
 <section class="hero"><div class="wrap">
  <div>
@@ -411,8 +423,8 @@ var t=setTimeout(end,4100);document.getElementById('skip').onclick=function(){cl
 <section id="videos"><div class="wrap">
  <div class="head rv"><h2>A glimpse of the craft</h2><p>Watch the artistry, from first brush to final reveal.</p></div>
  <div class="vids">
-  <div class="rv" data-r="l"><button class="vid" type="button" data-v="-b4qpfseLOY" data-title="Makeup and Styling" aria-label="Play makeup and styling video"><img loading="lazy" src="https://i.ytimg.com/vi/-b4qpfseLOY/hqdefault.jpg" alt=""/><span class="pl">▶</span></button><div class="vl">Makeup and Styling</div></div>
-  <div class="rv" data-r="r"><button class="vid" type="button" data-v="UP8XKHRa0-Q" data-title="Accessories" aria-label="Play accessories video"><img loading="lazy" src="https://i.ytimg.com/vi/UP8XKHRa0-Q/hqdefault.jpg" alt=""/><span class="pl">▶</span></button><div class="vl">Accessories</div></div>
+  <div class="rv" data-r="l"><button class="vid" data-yt="-b4qpfseLOY" aria-label="Play makeup and styling video"><img loading="lazy" src="https://i.ytimg.com/vi/-b4qpfseLOY/hqdefault.jpg" alt=""/><span class="pl">▶</span></button><div class="vl">Makeup and Styling</div></div>
+  <div class="rv" data-r="r"><button class="vid" data-yt="UP8XKHRa0-Q" aria-label="Play accessories video"><img loading="lazy" src="https://i.ytimg.com/vi/UP8XKHRa0-Q/hqdefault.jpg" alt=""/><span class="pl">▶</span></button><div class="vl">Accessories</div></div>
  </div>
 </div></section>
 
@@ -491,6 +503,7 @@ var t=setTimeout(end,4100);document.getElementById('skip').onclick=function(){cl
 </div></section>
 </main>
 
+
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.4/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, sendEmailVerification, updateProfile, signOut, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.4/firebase-auth.js";
@@ -507,7 +520,7 @@ const WA_FUNMI = WA + '?text=' + encodeURIComponent('Hello Sunmmy Luxe, I would 
 const WA_PHILIP = 'https://wa.me/2349160331432?text=' + encodeURIComponent('Hi Philip, I saw the Sunmmy Luxe website and I would love a website like this. How much do you charge?');
 
 const app = initializeApp(SUNMMY), auth = getAuth(app);
-const dAuth = getAuth(initializeApp(ELVION, 'elvion'));
+const dAuth = getAuth(initializeApp(ELVION, 'elvion'));   /* guest token for Diva, accepted by the existing backend */
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ls = { get(k){ try{return localStorage.getItem(k);}catch(e){return null;} }, set(k,v){ try{localStorage.setItem(k,v);}catch(e){} } };
@@ -526,9 +539,9 @@ document.body.insertAdjacentHTML('afterbegin', `
 <nav><div class="wrap">
  <a href="index.html" class="brand"><img src="${LOGO}" alt=""/><span>SUNMMY <b>Luxe</b></span></a>
  <ul class="links">${NAV.map(([h,t]) => `<li><a href="${h}"${h===page?' class="cur"':''}>${t}</a></li>`).join('')}</ul>
- <div class="nr"><div id="user"><button class="btn s" data-auth="in">Sign in</button></div><button class="burger" id="burger" aria-label="Menu">☰</button></div>
+ <div class="nr"><div id="user"></div><button class="burger" id="burger" aria-label="Menu">☰</button></div>
 </div></nav>
-<div class="drawer" id="drawer">${NAV.map(([h,t]) => `<a href="${h}">${t}</a>`).join('')}<a href="index.html#faq">FAQ</a><a class="only-out blk" data-auth="in" style="cursor:pointer">Sign in</a><a class="only-out blk" data-auth="up" style="cursor:pointer">Create account</a><a class="only-in blk" data-out style="cursor:pointer">Sign out</a></div>
+<div class="drawer" id="drawer">${NAV.map(([h,t]) => `<a href="${h}">${t}</a>`).join('')}<a href="index.html#faq">FAQ</a><a class="only-in blk" data-out style="cursor:pointer">Sign out</a></div>
 <div id="pill"><div>On a call with Diva</div><span id="pillEnd">End</span></div>`);
 
 document.body.insertAdjacentHTML('beforeend', `
@@ -563,7 +576,7 @@ ${PROFILE ? '' : `<footer><div class="wrap">
  </div>
 </div>
 
-<div class="modal" id="authM"><div class="mbox auth" id="authBox" data-v="in">
+<div class="modal" id="authM"><div class="mbox auth" id="authBox" data-st="in">
  <button class="x" data-close aria-label="Close">×</button>
  <img class="alogo" src="${LOGO}" alt="Sunmmy Luxe"/>
  <div class="view v-in"><h2>Welcome back</h2><p class="sub">Sign in to your Sunmmy Luxe account.</p>
@@ -586,48 +599,19 @@ ${PROFILE ? '' : `<footer><div class="wrap">
 
 function gIcon(){ return '<svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.5 28.7A14.5 14.5 0 019.5 24c0-1.6.3-3.2.8-4.7l-7.9-6.1A24 24 0 000 24c0 3.9.9 7.5 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.1 1.4-4.9 2.3-8.2 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>'; }
 
-/* ============ modals & auth ============ */
+/* ============ auth ============ */
 const AB = $('authBox');
-const view = v => { AB.dataset.v = v; amsg(''); };
+const view = v => { AB.dataset.st = v; amsg(''); };
 function amsg(t, ok){ const m = $('aMsg'); m.textContent = t || ''; m.className = 'amsg' + (t ? (ok ? ' ok' : ' err') : ''); }
-let savedScrollY = 0;
-function openModal(m){
-  if(!m) return;
-  if(!document.documentElement.classList.contains('modal-open')){
-    savedScrollY = window.scrollY || window.pageYOffset || 0;
-    document.documentElement.classList.add('modal-open');
-  }
-  m.classList.add('open');
-  m.scrollTop = 0;
-}
-function closeModals(){
-  const wasOpen = document.documentElement.classList.contains('modal-open');
-  document.querySelectorAll('.modal.open').forEach(m => m.classList.remove('open'));
-  document.documentElement.classList.remove('modal-open');
-  if(wasOpen){
-    const html = document.documentElement, prev = html.style.scrollBehavior;
-    html.style.scrollBehavior = 'auto';
-    window.scrollTo(0, savedScrollY);
-    html.style.scrollBehavior = prev;
-  }
-}
-function openAuth(v){
-  $('drawer').classList.remove('open'); $('burger').textContent = '☰';
-  view(v || 'in');
-  openModal($('authM'));
-}
+function closeModals(){ document.querySelectorAll('.modal.open').forEach(m => m.classList.remove('open')); document.documentElement.classList.remove('modal-open'); }
+function openAuth(v){ view(v || 'in'); $('authM').classList.add('open'); document.documentElement.classList.add('modal-open'); }
 const ERR = {'auth/invalid-credential':'Email or password is incorrect.','auth/wrong-password':'Email or password is incorrect.','auth/user-not-found':'No account found with that email.','auth/email-already-in-use':'That email already has an account. Try signing in.','auth/weak-password':'Password must be at least 6 characters.','auth/invalid-email':'Please enter a valid email address.','auth/missing-password':'Please enter your password.','auth/too-many-requests':'Too many attempts. Please wait a moment and try again.','auth/network-request-failed':'Network problem. Check your connection.','auth/unauthorized-domain':'This website address is not authorised in Firebase yet.','auth/popup-blocked':'Your browser blocked the Google popup. Allow popups and try again.','auth/operation-not-allowed':'This sign-in method is not switched on in Firebase yet.','auth/user-disabled':'This account has been disabled.','auth/internal-error':'Something went wrong on our side. Please try again.'};
 async function run(btn, fn){ if(btn) btn.disabled = true; try{ await fn(); }catch(e){ if(e && e.code !== 'auth/popup-closed-by-user' && e.code !== 'auth/cancelled-popup-request') amsg(ERR[e && e.code] || ('Something went wrong' + (e && e.code ? ' (' + e.code + ')' : '') + '. Please try again.')); } if(btn) btn.disabled = false; }
-
-let modalDownTarget = null;
-document.addEventListener('pointerdown', e => {
-  modalDownTarget = e.target.classList.contains('modal') ? e.target : null;
-});
 document.addEventListener('click', e => {
   const a = e.target.closest('[data-auth]'); if(a){ e.preventDefault(); openAuth(a.dataset.auth); return; }
   const v = e.target.closest('[data-view]'); if(v){ view(v.dataset.view); return; }
   if(e.target.closest('[data-out]')){ signOut(auth).then(() => { if(PROFILE) location.href = 'index.html'; }); return; }
-  if(e.target.closest('[data-close]') || (e.target.classList.contains('modal') && modalDownTarget === e.target)){ closeModals(); return; }
+  if(e.target.closest('[data-close]') || e.target.classList.contains('modal')) closeModals();
   const g = e.target.closest('[data-google]'); if(g) run(g, async () => { await signInWithPopup(auth, new GoogleAuthProvider()); closeModals(); });
 });
 document.addEventListener('keydown', e => { if(e.key === 'Escape') closeModals(); });
@@ -658,25 +642,25 @@ onAuthStateChanged(auth, u => { ready = true; paint(u); cbs.forEach(f => f(u)); 
 signInAnonymously(dAuth).catch(() => {});
 const token = async () => { if(!dAuth.currentUser) await signInAnonymously(dAuth); return dAuth.currentUser.getIdToken(); };
 
-/* ============ menu, reveal, progress, spotlight, sparkles ============ */
+/* ============ menu, reveal that replays forever, progress, spotlight, sparkles ============ */
 $('burger').onclick = () => { const o = $('drawer').classList.toggle('open'); $('burger').textContent = o ? '✕' : '☰'; };
 $('drawer').addEventListener('click', e => { if(e.target.closest('a')){ $('drawer').classList.remove('open'); $('burger').textContent = '☰'; } });
-const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting) e.target.classList.add('on'); else if(!document.documentElement.classList.contains('modal-open')) e.target.classList.remove('on'); }), {threshold:.04, rootMargin:'0px 0px -20px 0px'});
+const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('on', e.isIntersecting)), {threshold:.08, rootMargin:'0px 0px -30px 0px'});
 const watch = root => (root || document).querySelectorAll('.rv,.head').forEach(el => io.observe(el));
 watch();
 let tick = false;
-addEventListener('scroll', () => { if(tick || document.documentElement.classList.contains('modal-open')) return; tick = true; requestAnimationFrame(() => { const h = document.documentElement; $('prog').style.transform = `scaleX(${scrollY / Math.max(1, h.scrollHeight - innerHeight)})`; tick = false; }); }, {passive:true});
+addEventListener('scroll', () => { if(tick) return; tick = true; requestAnimationFrame(() => { const h = document.documentElement; $('prog').style.transform = `scaleX(${scrollY / Math.max(1, h.scrollHeight - innerHeight)})`; tick = false; }); }, {passive:true});
 if(matchMedia('(hover:hover)').matches){
   const spot = $('spot'); let mx = 0, my = 0, f = false;
   addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; if(f) return; f = true; requestAnimationFrame(() => { spot.style.transform = `translate3d(${mx}px,${my}px,0)`; f = false; }); }, {passive:true});
 }
 document.addEventListener('click', e => {
-  const lb = e.target.closest('[data-lb]'); if(lb){ $('lbi').src = lb.dataset.lb; $('lbc').textContent = lb.dataset.cap || ''; openModal($('lb')); return; }
+  const lb = e.target.closest('[data-lb]'); if(lb){ $('lbi').src = lb.dataset.lb; $('lbc').textContent = lb.dataset.cap || ''; $('lb').classList.add('open'); }
   if(matchMedia('(prefers-reduced-motion:reduce)').matches) return;
   const b = e.target.closest('.btn,.fab'); if(!b) return;
   for(let i=0;i<10;i++){ const s = document.createElement('i'), a = i/10*6.28, d = 40 + Math.random()*30; s.className = 'bst'; s.style.cssText = `left:${e.clientX}px;top:${e.clientY}px;--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d}px`; document.body.appendChild(s); setTimeout(() => s.remove(), 700); }
 });
-(function(){
+(function(){ /* gold dust: pre-rendered sprite, pauses when hidden */
   const cv = $('fx'), cx = cv.getContext('2d'); let W, H, raf; const P = [];
   const sp = document.createElement('canvas'); sp.width = sp.height = 32; const sc = sp.getContext('2d'), g = sc.createRadialGradient(16,16,0,16,16,16);
   g.addColorStop(0,'rgba(255,244,214,1)'); g.addColorStop(.3,'rgba(230,200,137,.75)'); g.addColorStop(1,'rgba(230,200,137,0)'); sc.fillStyle = g; sc.fillRect(0,0,32,32);
@@ -769,7 +753,7 @@ function tickSt(){ if(!on || !actx) return; setSt(actx.currentTime < playT - .05
 async function startCall(){
   if(on || connecting) return; connecting = true; lastRole = null; ui(true); setSt('Connecting...', 'Connecting');
   try{
-    actx = new AC({sampleRate:16000}); actx.resume();
+    actx = new AC({sampleRate:16000}); actx.resume();              /* inside the tap so phones allow audio */
     const [m, tk] = await Promise.all([navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true, noiseSuppression:true, autoGainControl:true}}), token()]);
     mic = m;
     ws = new WebSocket(`${WS}?token=${encodeURIComponent(tk)}&voice=Aoede`); ws.binaryType = 'arraybuffer';
@@ -819,15 +803,17 @@ $('muteBtn').onclick = () => { muted = !muted; if(mic) mic.getAudioTracks().forE
 setup(callP, () => endCall());
 $('cDel').onclick = e => { e.stopImmediatePropagation(); ct = []; ls.set('sl_call', '[]'); tr.innerHTML = EMPTY; lastRole = null; };
 
-const SL = { app, auth, API, WA, PHONE, openAuth, openModal, closeModals, watch, photoOf, paint: () => paint(auth.currentUser), onUser: f => { cbs.push(f); if(ready) f(auth.currentUser); }, openChat: () => showP(chatP), openCall: () => showP(callP) };
+const SL = { app, auth, API, WA, PHONE, openAuth, watch, photoOf, paint: () => paint(auth.currentUser), onUser: f => { cbs.push(f); if(ready) f(auth.currentUser); }, openChat: () => showP(chatP), openCall: () => showP(callP) };
 window.SL = SL;
+
+
 
 /* typing line */
 const ph = ['Crafting looks that linger','Every detail is intentional','From bead to brushstroke','Beauty. Confidence. You.']; let pi = 0, ci = 0, del = false;
 (function tp(){ const w = ph[pi]; ci += del ? -1 : 1; $('typer').textContent = w.slice(0, ci); let d = del ? 28 : 65;
   if(!del && ci === w.length){ del = true; d = 1800; } else if(del && ci === 0){ del = false; pi = (pi+1) % ph.length; d = 300; } setTimeout(tp, d); })();
 
-/* what we offer */
+/* what we offer: your own product photos */
 const OFFERS = [
  ['Makeup glam','Nude, editorial, owambe, birthday and bridal.','profile.html#book','https://i.postimg.cc/6q6XhzK2/wm-Kxgf-Em-Jrtw23TZJ9DUq-Sr3d-J6e1Tvi7Nt0Mom9.jpg'],
  ['Beading and accessories','Hand beaded pieces and finishing touches.','shop.html','https://i.ibb.co/DHN0T5v7/IMG-20260601-WA0105-1.jpg'],
@@ -848,29 +834,18 @@ const GALLERY = [
 $('gal').innerHTML = GALLERY.map(g => `<button class="rv" data-r="z" data-lb="${g[0]}" data-cap="${g[1]}" aria-label="${g[1]}"><img loading="lazy" decoding="async" src="${g[0]}" alt="${g[1]}"/></button>`).join('');
 SL.watch();
 
-/* videos load only when tapped; swap button for clean div + iframe with strict-origin-when-cross-origin */
-document.addEventListener('click', e => {
-  const v = e.target.closest('[data-v]'); if(!v) return;
-  const wrap = document.createElement('div');
-  wrap.className = 'vid';
-  const f = document.createElement('iframe');
-  f.src = `https://www.youtube.com/embed/${v.dataset.v}?autoplay=1&rel=0&playsinline=1`;
-  f.title = v.dataset.title || 'Sunmmy Luxe video';
-  f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-  f.referrerPolicy = 'strict-origin-when-cross-origin';
-  f.allowFullscreen = true;
-  wrap.appendChild(f);
-  v.replaceWith(wrap);
-});
+/* videos load only when tapped, so the page never hangs */
+document.addEventListener('click', e => { const v = e.target.closest('[data-yt]'); if(!v) return;
+  v.innerHTML = `<iframe src="https://www.youtube.com/embed/${v.dataset.yt}?autoplay=1&rel=0&playsinline=1&modestbranding=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`; v.removeAttribute('data-yt'); });
 
 /* hero photo tilts with the pointer */
 if(matchMedia('(hover:hover)').matches){
   const pic = $('hpic'), pw = $('pw'); let f = false, mx = 0, my = 0;
-  addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; if(f || document.documentElement.classList.contains('modal-open')) return; f = true; requestAnimationFrame(() => {
+  addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; if(f) return; f = true; requestAnimationFrame(() => {
     const r = pw.getBoundingClientRect(); if(r.bottom > 0 && r.top < innerHeight){ const x = (mx - (r.left + r.width/2)) / innerWidth, y = (my - (r.top + r.height/2)) / innerHeight; pic.style.transform = `rotateY(${x*18}deg) rotateX(${-y*18}deg)`; }
     f = false; }); }, {passive:true});
 }
+
 </script>
 </body>
 </html>
-
