@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <meta name="theme-color" content="#07140c"/>
 <title>Gallery | Sunmmy Luxe</title>
-<meta name="description" content="The Sunmmy Luxe collection: jewelry, watches, glasses, beading, glam looks and reels. Request any piece."/>
+<meta name="description" content="The Sunmmy Luxe collection: jewelry, watches, glasses, beading, styled looks, glam looks and reels. Request any piece."/>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Inter:wght@400;500;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
-<script>document.documentElement.classList.add('js')</script>
+<script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('sl_intro'))document.documentElement.classList.add('nointro')}catch(e){}</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--bg:#07140c;--card:#0f2418;--gold:#e6c889;--peach:#f5b7a8;--rose:#f08fa5;--cream:#fdf6ef;--glow:rgba(230,200,137,.38)}
 html,body{max-width:100%;overflow-x:clip}
-html{scroll-behavior:smooth;scroll-padding-top:76px;background:var(--bg)}
+html{scroll-behavior:smooth;scroll-padding-top:76px;background:var(--bg);-webkit-text-size-adjust:100%}
 body{color:var(--cream);font:16px/1.6 'Inter',sans-serif;position:relative}
 img,svg{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
@@ -21,7 +21,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 h1,h2,h3{font-family:'Playfair Display',serif;line-height:1.15}
 [hidden]{display:none!important}
 .wrap{width:100%;max-width:1100px;margin:0 auto;padding:0 18px}
-section{padding:68px 0;position:relative;content-visibility:auto;contain-intrinsic-size:auto 640px}
+section{padding:68px 0;position:relative}
 .head{text-align:center;max-width:640px;margin:0 auto 36px}
 .head h2{font-size:clamp(28px,5vw,44px);margin-bottom:10px;position:relative;padding-bottom:14px}
 .head h2::after{content:'';position:absolute;left:50%;bottom:0;width:80px;height:3px;margin-left:-40px;border-radius:3px;background:linear-gradient(90deg,var(--rose),var(--gold));transform:scaleX(0);transition:transform 1s .3s}
@@ -67,7 +67,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px
 .drawer a{display:block;padding:14px 0;font:600 19px 'Playfair Display',serif;border-bottom:1px solid rgba(230,200,137,.18)}
 
 /* buttons */
-.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font-weight:600;font-size:15px;padding:13px 26px;border-radius:40px;color:#0d2216;background:linear-gradient(120deg,var(--gold),var(--peach));box-shadow:0 4px 24px var(--glow);transition:transform .25s,box-shadow .25s}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font-weight:600;font-size:15px;padding:13px 26px;border-radius:40px;color:#0d2216;background:linear-gradient(120deg,var(--gold),var(--peach));box-shadow:0 4px 24px var(--glow);transition:transform .25s,box-shadow .25s;touch-action:manipulation}
 .btn::after{content:'';position:absolute;top:0;bottom:0;left:0;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);transform:translateX(-160%) skewX(-20deg);animation:sweep 3.8s ease-in-out infinite}
 @keyframes sweep{0%,55%{transform:translateX(-160%) skewX(-20deg)}100%{transform:translateX(360%) skewX(-20deg)}}
 .btn:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 8px 34px var(--glow)}
@@ -86,10 +86,11 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px
 .fld{width:100%;padding:13px 16px;border-radius:14px;border:1px solid rgba(230,200,137,.4);background:#0b1f14;-webkit-appearance:none;appearance:none;color:#fff;font-size:16px;outline:0;transition:border-color .2s,box-shadow .2s}
 .fld:focus{border-color:var(--gold);box-shadow:0 0 0 3px var(--glow)}
 .fld::placeholder{color:#a9b8ae}
+.fld:-webkit-autofill,.fld:-webkit-autofill:focus{-webkit-text-fill-color:#fff;caret-color:#fff;-webkit-box-shadow:0 0 0 1000px #0b1f14 inset;transition:background-color 9999s}
 select.fld option,select.fld optgroup{color:#111;background:#fff}
 textarea.fld{resize:vertical;min-height:90px}
 
-/* reveal: toggled by scroll so it replays forever */
+/* reveal */
 .js .rv{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
 .js .rv[data-r=l]{transform:translateX(-46px)}.js .rv[data-r=r]{transform:translateX(46px)}.js .rv[data-r=z]{transform:scale(.85)}
 .js .rv.on{opacity:1;transform:none}
@@ -107,9 +108,9 @@ footer a:hover{color:var(--gold)}
 .by small{opacity:.7}
 
 /* modals */
-.modal{display:none;position:fixed;inset:0;z-index:100;background:rgba(3,10,6,.98);align-items:flex-start;justify-content:center;padding:18px;overflow-y:auto}
+.modal{display:none;position:fixed;inset:0;z-index:200;background:#07140c;align-items:flex-start;justify-content:center;padding:18px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:manipulation}
 .modal.open{display:flex}
-.mbox{position:relative;margin:auto;width:100%;max-width:420px;text-align:center;padding:30px 22px;border-radius:26px;border:2px solid var(--gold);background:linear-gradient(170deg,#12331f,#08150e);box-shadow:0 0 70px var(--glow);animation:up .5s cubic-bezier(.2,.9,.3,1.2)}
+.mbox{position:relative;z-index:2;margin:auto;width:100%;max-width:420px;text-align:center;padding:30px 22px;border-radius:26px;border:2px solid var(--gold);background:linear-gradient(170deg,#12331f,#08150e);box-shadow:0 0 70px var(--glow);animation:up .4s cubic-bezier(.2,.9,.3,1.2)}
 @keyframes up{from{opacity:0;transform:translateY(24px) scale(.95)}}
 .x{position:absolute;top:12px;right:14px;width:34px;height:34px;border-radius:50%;border:1px solid var(--gold);background:none;color:var(--gold);cursor:pointer;font-size:18px;z-index:3}
 .alogo{width:78px;height:78px;margin:0 auto 14px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);box-shadow:0 0 30px var(--glow)}
@@ -130,7 +131,12 @@ footer a:hover{color:var(--gold)}
 #lb img{max-width:92vw;max-height:78vh;border-radius:16px;border:2px solid var(--gold);animation:up .4s ease}
 #lb p{margin-top:14px;color:var(--gold);font:italic 600 18px 'Playfair Display',serif}
 
-/* call and chat floating buttons: call left hand, chat right hand */
+/* modal-open removes background layers cleanly so forms never flicker, jump, or get blocked */
+html.modal-open{overflow:hidden}
+.modal-open body>*:not(.modal){display:none!important}
+.modal-open *,.modal-open *::before,.modal-open *::after{animation:none!important}
+
+/* call and chat floating buttons */
 .fab{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));z-index:60;width:64px;height:64px;border-radius:50%;border:2px solid var(--gold);cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 24px rgba(0,0,0,.5),0 0 24px var(--glow);animation:bob 3.5s ease-in-out infinite}
 .fab::before{content:'';position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--gold);animation:rip 2.6s ease-out infinite}
 @keyframes bob{50%{transform:translateY(-6px)}}
@@ -143,7 +149,7 @@ footer a:hover{color:var(--gold)}
 #pill{display:none;position:fixed;top:72px;left:50%;transform:translateX(-50%);z-index:45;align-items:center;gap:10px;padding:8px 8px 8px 16px;border-radius:30px;background:#0e5f3b;border:1.5px solid #4ade80;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
 #pill span{background:#e5484d;border-radius:20px;padding:5px 12px;font-size:12px}
 
-/* Diva panels: neutral professional AI look, Times New Roman */
+/* Diva panels */
 .panel{display:none;position:fixed;bottom:calc(92px + env(safe-area-inset-bottom));width:400px;height:560px;max-height:calc(100dvh - 170px);z-index:55;flex-direction:column;border-radius:20px;border:1px solid rgba(255,255,255,.14);background:#111318;box-shadow:0 24px 70px rgba(0,0,0,.65);overflow:hidden;overscroll-behavior:contain;font-family:"Times New Roman",Times,serif;color:#ececf1}
 .panel button,.panel textarea{font-family:inherit}
 #chatP{right:14px}#callP{left:14px}
@@ -217,20 +223,7 @@ footer a:hover{color:var(--gold)}
 @media(hover:hover){#spot{display:block}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}#fx,#spot{display:none!important}}
 
-/* login fix: while any popup is open, everything else is hidden and frozen so nothing shows through or flickers */
-html{-webkit-text-size-adjust:100%}
-.modal-open body>*:not(.modal){visibility:hidden!important}
-.modal-open *,.modal-open *::before,.modal-open *::after{animation:none!important}
-.modal{overscroll-behavior:contain}
-
-/* profile page: chat and call open full screen, minimize drops them to half */
-.pfull .fab{display:none}
-.pfull .panel{left:0!important;right:0!important;top:0;bottom:0;width:auto;height:auto;max-height:none;border-radius:0;border:0}
-.pfull .panel.half{top:auto;height:52dvh;border-radius:22px 22px 0 0;border-top:1px solid rgba(255,255,255,.2)}
-.pfull .panel .ph{padding-top:calc(12px + env(safe-area-inset-top))}
-.pfull .panel .pb{width:100%;max-width:860px;margin:0 auto}
-
-/* intro: the brush paints over the logo, then the curtains open */
+/* intro */
 #intro{position:fixed;inset:0;z-index:300;display:grid;place-items:center;overflow:hidden;animation:iGone 0s 7s forwards}
 .nointro #intro{display:none}
 @keyframes iGone{to{visibility:hidden;opacity:0;pointer-events:none}}
@@ -259,13 +252,8 @@ html{-webkit-text-size-adjust:100%}
 @keyframes iName{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 #skip{position:absolute;top:calc(16px + env(safe-area-inset-top));right:16px;z-index:3;padding:6px 14px;border-radius:20px;border:1px solid rgba(230,200,137,.5);background:none;color:var(--gold);cursor:pointer;font-size:13px}
 
-
-.fld:-webkit-autofill,.fld:-webkit-autofill:focus{-webkit-text-fill-color:#fff;caret-color:#fff;-webkit-box-shadow:0 0 0 1000px #0b1f14 inset;transition:background-color 9999s}
-.modal-open .bg,.modal-open #fx,.modal-open #spot,.modal-open .fab,.modal-open #pill{display:none!important}
-html.modal-open{overflow:hidden}
-
-
-section.gh{content-visibility:visible;position:relative;min-height:min(88vh,840px);display:grid;place-items:center;text-align:center;overflow:hidden;padding:90px 0 110px}
+/* gallery page */
+section.gh{position:relative;min-height:min(88vh,840px);display:grid;place-items:center;text-align:center;overflow:hidden;padding:90px 0 110px}
 .gh::before,.gh::after{content:'';position:absolute;left:0;right:0;height:8vh;background:#000;z-index:3}
 .gh::before{top:0}.gh::after{bottom:0}
 .bm{position:absolute;top:-25%;left:10%;width:38%;height:150%;background:linear-gradient(180deg,rgba(255,236,190,.28),transparent 72%);transform:rotate(18deg);animation:beam 9s ease-in-out infinite alternate;pointer-events:none;z-index:1}
@@ -304,6 +292,8 @@ section.cs{padding:56px 0}
 .gt:hover{background:linear-gradient(120deg,var(--gold),var(--peach));color:#0d2216;transform:translateY(-2px)}
 .mo{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(210px,28vw,330px);grid-auto-flow:dense;gap:12px}
 .mo .cd:nth-child(7n+1){grid-row:span 2}.mo .cd:nth-child(7n+5){grid-column:span 2}
+.gr3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.gr3 .it{flex:none;aspect-ratio:3/4}
 .fsw{position:relative;background:#040806;border:1px solid rgba(230,200,137,.3);border-radius:16px;padding:30px 0}
 .fsw::before,.fsw::after{content:'';position:absolute;left:0;right:0;height:10px;background:repeating-linear-gradient(90deg,transparent 0 10px,rgba(230,200,137,.55) 10px 24px,transparent 24px 34px) 0 0/34px 10px}
 .fsw::before{top:10px}.fsw::after{bottom:10px}
@@ -328,7 +318,7 @@ section.cs{padding:56px 0}
 #vw{flex-direction:column;align-items:center;justify-content:center;padding:12px}
 .vwb{position:relative;display:flex;justify-content:center;width:100%}
 #vi{max-width:92vw;max-height:72vh;border-radius:14px;border:2px solid var(--gold);object-fit:contain;background:#000}
-.nv{position:absolute;top:50%;margin-top:-22px;width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);background:rgba(7,20,12,.82);color:var(--gold);font-size:24px;cursor:pointer}
+.nv{position:absolute;top:50%;margin-top:-22px;width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);background:rgba(7,20,12,.82);color:var(--gold);font-size:24px;cursor:pointer;z-index:2}
 .nv.p{left:max(6px,calc(50% - 480px))}.nv.n{right:max(6px,calc(50% - 480px))}
 .vcap{margin-top:14px;display:flex;flex-direction:column;align-items:center;gap:10px;color:#d8cec2;font-size:14px;text-align:center}
 .req form{display:grid;gap:10px;text-align:left}
@@ -337,10 +327,10 @@ section.cs{padding:56px 0}
 .ql{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;color:#d3c9bd}.ql .fld{width:90px}
 @media(max-width:860px){
 .mo{grid-template-columns:repeat(2,1fr);grid-auto-rows:clamp(200px,52vw,300px);gap:10px}
+.gr3{grid-template-columns:repeat(2,1fr);gap:10px}
 .spl{grid-template-columns:1fr}.fs .cd{flex-basis:200px}
 .vg{grid-template-columns:repeat(2,1fr);gap:12px}
 }
-
 </style>
 </head>
 <body>
@@ -350,8 +340,8 @@ section.cs{padding:56px 0}
  <div class="stage">
   <div class="lg">
    <div class="lgi"><img src="https://i.postimg.cc/15yMR2mk/gy-Ah-Reibec-GHPMk-Octpka-TD0C40pv-Qj7WRd-Qxg-HA.jpg" alt="Sunmmy Luxe"/><i class="tr a"></i><i class="tr b"></i><i class="tr c"></i></div>
-   <svg class="br" viewBox="0 0 40 96"><defs><linearGradient id="brG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5b7a8"/><stop offset="1" stop-color="#f08fa5"/></linearGradient></defs>
-    <path d="M14 50L16 5q4-5 8 0l2 45z" fill="url(#gd)"/><rect x="11" y="48" width="18" height="20" rx="3" fill="#cfd3d8" stroke="#9aa0a8"/><path d="M9 68q11-8 22 0l-5 26q-6 4-12 0z" fill="url(#brG)"/><path d="M14 72l2 18M20 71v21M26 72l-2 18" stroke="#fff" stroke-opacity=".5" stroke-width="1"/></svg>
+   <svg class="br" viewBox="0 0 40 96"><defs><linearGradient id="brG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5b7a8"/><stop offset="1" stop-color="#f08fa5"/></linearGradient><linearGradient id="brH" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1c2"/><stop offset=".5" stop-color="#e6c889"/><stop offset="1" stop-color="#a87a2a"/></linearGradient></defs>
+    <path d="M14 50L16 5q4-5 8 0l2 45z" fill="url(#brH)"/><rect x="11" y="48" width="18" height="20" rx="3" fill="#cfd3d8" stroke="#9aa0a8"/><path d="M9 68q11-8 22 0l-5 26q-6 4-12 0z" fill="url(#brG)"/><path d="M14 72l2 18M20 71v21M26 72l-2 18" stroke="#fff" stroke-opacity=".5" stroke-width="1"/></svg>
    <span id="sps"></span>
   </div>
   <div class="nm">SUNMMY <span>Luxe</span></div>
@@ -360,10 +350,10 @@ section.cs{padding:56px 0}
 </div>
 
 <script>(function(){var el=document.getElementById('intro');if(!el)return;
-if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches){el.remove();return}
+if(document.documentElement.classList.contains('nointro')||(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)){el.remove();return}
 document.documentElement.style.overflow='hidden';
 var sp=document.getElementById('sps');for(var i=0;i<12;i++){var s=document.createElement('i'),a=i/12*6.28,d=90+Math.random()*40;s.className='sp';s.style.cssText='--x:'+Math.cos(a)*d+'px;--y:'+Math.sin(a)*d+'px;animation-delay:'+(2.6+Math.random()*.15)+'s';sp.appendChild(s)}
-function end(){el.classList.add('out');document.documentElement.style.overflow='';setTimeout(function(){el.remove()},1100)}
+function end(){try{sessionStorage.setItem('sl_intro','1')}catch(e){}el.classList.add('out');document.documentElement.style.overflow='';setTimeout(function(){el.remove()},1100)}
 var t=setTimeout(end,4100);document.getElementById('skip').onclick=function(){clearTimeout(t);end()};
 })();</script>
 
@@ -380,12 +370,12 @@ var t=setTimeout(end,4100);document.getElementById('skip').onclick=function(){cl
 </section>
 <div id="chs"></div>
 <section id="reels" class="cs"><div class="wrap">
- <div class="ch rv"><span>Chapter VI</span><i></i><span>Reels</span></div>
+ <div class="ch rv"><span>Chapter VII</span><i></i><span>Reels</span></div>
  <div class="ct rv"><h2>Behind the Lens</h2><p>Short films from the shoot. Tap a reel to play.</p></div>
  <div class="vg" id="vg"></div>
 </div></section>
 <section class="cs"><div class="wrap endc rv">
- <h2>Loved something?</h2><p>Tap Get item under any piece, or book a session and let us glam you.</p>
+ <h2>Loved something?</h2><p>Tap Get item under a piece, enquire about any styled look, or book a session and let us glam you.</p>
  <div class="row" style="justify-content:center"><a class="btn" href="profile.html#book">Book a session</a><button class="btn o" id="askD">Ask Diva</button></div>
 </div></section>
 </main>
@@ -398,22 +388,22 @@ var t=setTimeout(end,4100);document.getElementById('skip').onclick=function(){cl
 <div class="modal" id="reqM"><div class="mbox req">
  <button class="x" data-close aria-label="Close">×</button>
  <img class="rqi" id="rqi" alt=""/>
- <h2>Request this item</h2><p class="sub" id="rqt"></p>
+ <h2 id="reqTitle">Request this item</h2><p class="sub" id="rqt"></p>
  <form id="rf" action="https://formspree.io/f/maejpzyb" method="POST">
   <input type="hidden" name="_subject" id="rsub"/><input type="hidden" name="item" id="ritem"/><input type="hidden" name="image" id="rimg"/>
   <input class="fld" id="rn" name="name" placeholder="Your name" autocomplete="name" required/>
   <input class="fld" id="rp" name="phone" type="tel" placeholder="Phone or WhatsApp number" autocomplete="tel" required/>
   <input class="fld" id="re" name="email" type="email" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="Email address" autocomplete="email" required/>
   <label class="ql">Quantity<input class="fld" name="quantity" type="number" min="1" max="20" value="1" inputmode="numeric"/></label>
-  <textarea class="fld" name="notes" placeholder="Colour, size, delivery location or anything else"></textarea>
+  <textarea class="fld" id="rnotes" name="notes" placeholder="Colour, size, delivery location or anything else"></textarea>
   <button class="btn full" id="rs">Send request</button><div class="amsg" id="rm"></div>
  </form>
 </div></div>
- 
-<script type="module" src="fix.js"></script>
+
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.4/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, sendEmailVerification, updateProfile, signOut, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.4/firebase-auth.js";
+import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.12.4/firebase-firestore.js";
 
 /* ============ settings ============ */
 const SUNMMY = {apiKey:"AIzaSyBaVcfsZvc33HZuQiDMYWH61fRTUMMPurY",authDomain:"sunmmyluxe-9cb24.firebaseapp.com",projectId:"sunmmyluxe-9cb24",storageBucket:"sunmmyluxe-9cb24.firebasestorage.app",messagingSenderId:"563159196724",appId:"1:563159196724:web:faea5a03313f7f3e98d661"};
@@ -426,8 +416,8 @@ const WA = 'https://wa.me/2349027330272';
 const WA_FUNMI = WA + '?text=' + encodeURIComponent('Hello Sunmmy Luxe, I would like to make an enquiry.');
 const WA_PHILIP = 'https://wa.me/2349160331432?text=' + encodeURIComponent('Hi Philip, I saw the Sunmmy Luxe website and I would love a website like this. How much do you charge?');
 
-const app = initializeApp(SUNMMY), auth = getAuth(app);
-const dAuth = getAuth(initializeApp(ELVION, 'elvion'));   /* guest token for Diva, accepted by the existing backend */
+const app = initializeApp(SUNMMY), auth = getAuth(app), db = getFirestore(app);
+const dAuth = getAuth(initializeApp(ELVION, 'elvion'));
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ls = { get(k){ try{return localStorage.getItem(k);}catch(e){return null;} }, set(k,v){ try{localStorage.setItem(k,v);}catch(e){} } };
@@ -446,9 +436,9 @@ document.body.insertAdjacentHTML('afterbegin', `
 <nav><div class="wrap">
  <a href="index.html" class="brand"><img src="${LOGO}" alt=""/><span>SUNMMY <b>Luxe</b></span></a>
  <ul class="links">${NAV.map(([h,t]) => `<li><a href="${h}"${h===page?' class="cur"':''}>${t}</a></li>`).join('')}</ul>
- <div class="nr"><div id="user"></div><button class="burger" id="burger" aria-label="Menu">☰</button></div>
+ <div class="nr"><div id="user"><button class="btn s" data-auth="in">Sign in</button></div><button class="burger" id="burger" aria-label="Menu">☰</button></div>
 </div></nav>
-<div class="drawer" id="drawer">${NAV.map(([h,t]) => `<a href="${h}">${t}</a>`).join('')}<a href="index.html#faq">FAQ</a><a class="only-in blk" data-out style="cursor:pointer">Sign out</a></div>
+<div class="drawer" id="drawer">${NAV.map(([h,t]) => `<a href="${h}">${t}</a>`).join('')}<a href="index.html#faq">FAQ</a><a class="only-out blk" data-auth="in" style="cursor:pointer">Sign in</a><a class="only-out blk" data-auth="up" style="cursor:pointer">Create account</a><a class="only-in blk" data-out style="cursor:pointer">Sign out</a></div>
 <div id="pill"><div>On a call with Diva</div><span id="pillEnd">End</span></div>`);
 
 document.body.insertAdjacentHTML('beforeend', `
@@ -506,19 +496,48 @@ ${PROFILE ? '' : `<footer><div class="wrap">
 
 function gIcon(){ return '<svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.5 28.7A14.5 14.5 0 019.5 24c0-1.6.3-3.2.8-4.7l-7.9-6.1A24 24 0 000 24c0 3.9.9 7.5 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.1 1.4-4.9 2.3-8.2 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>'; }
 
-/* ============ auth ============ */
+/* ============ modals & auth ============ */
 const AB = $('authBox');
 const view = v => { AB.dataset.v = v; amsg(''); };
 function amsg(t, ok){ const m = $('aMsg'); m.textContent = t || ''; m.className = 'amsg' + (t ? (ok ? ' ok' : ' err') : ''); }
-function closeModals(){ document.querySelectorAll('.modal.open').forEach(m => m.classList.remove('open')); document.documentElement.classList.remove('modal-open'); }
-function openAuth(v){ view(v || 'in'); $('authM').classList.add('open'); document.documentElement.classList.add('modal-open'); }
+let savedScrollY = 0;
+function openModal(m){
+  if(!m) return;
+  if(!document.documentElement.classList.contains('modal-open')){
+    savedScrollY = window.scrollY || window.pageYOffset || 0;
+    document.documentElement.classList.add('modal-open');
+  }
+  m.classList.add('open');
+  m.scrollTop = 0;
+}
+function closeModals(){
+  const wasOpen = document.documentElement.classList.contains('modal-open');
+  document.querySelectorAll('.modal.open').forEach(m => m.classList.remove('open'));
+  document.documentElement.classList.remove('modal-open');
+  if(wasOpen){
+    const html = document.documentElement, prev = html.style.scrollBehavior;
+    html.style.scrollBehavior = 'auto';
+    window.scrollTo(0, savedScrollY);
+    html.style.scrollBehavior = prev;
+  }
+}
+function openAuth(v){
+  $('drawer').classList.remove('open'); $('burger').textContent = '☰';
+  view(v || 'in');
+  openModal($('authM'));
+}
 const ERR = {'auth/invalid-credential':'Email or password is incorrect.','auth/wrong-password':'Email or password is incorrect.','auth/user-not-found':'No account found with that email.','auth/email-already-in-use':'That email already has an account. Try signing in.','auth/weak-password':'Password must be at least 6 characters.','auth/invalid-email':'Please enter a valid email address.','auth/missing-password':'Please enter your password.','auth/too-many-requests':'Too many attempts. Please wait a moment and try again.','auth/network-request-failed':'Network problem. Check your connection.','auth/unauthorized-domain':'This website address is not authorised in Firebase yet.','auth/popup-blocked':'Your browser blocked the Google popup. Allow popups and try again.','auth/operation-not-allowed':'This sign-in method is not switched on in Firebase yet.','auth/user-disabled':'This account has been disabled.','auth/internal-error':'Something went wrong on our side. Please try again.'};
 async function run(btn, fn){ if(btn) btn.disabled = true; try{ await fn(); }catch(e){ if(e && e.code !== 'auth/popup-closed-by-user' && e.code !== 'auth/cancelled-popup-request') amsg(ERR[e && e.code] || ('Something went wrong' + (e && e.code ? ' (' + e.code + ')' : '') + '. Please try again.')); } if(btn) btn.disabled = false; }
+
+let modalDownTarget = null;
+document.addEventListener('pointerdown', e => {
+  modalDownTarget = e.target.classList.contains('modal') ? e.target : null;
+});
 document.addEventListener('click', e => {
   const a = e.target.closest('[data-auth]'); if(a){ e.preventDefault(); openAuth(a.dataset.auth); return; }
   const v = e.target.closest('[data-view]'); if(v){ view(v.dataset.view); return; }
   if(e.target.closest('[data-out]')){ signOut(auth).then(() => { if(PROFILE) location.href = 'index.html'; }); return; }
-  if(e.target.closest('[data-close]') || e.target.classList.contains('modal')) closeModals();
+  if(e.target.closest('[data-close]') || (e.target.classList.contains('modal') && modalDownTarget === e.target)){ closeModals(); return; }
   const g = e.target.closest('[data-google]'); if(g) run(g, async () => { await signInWithPopup(auth, new GoogleAuthProvider()); closeModals(); });
 });
 document.addEventListener('keydown', e => { if(e.key === 'Escape') closeModals(); });
@@ -549,25 +568,25 @@ onAuthStateChanged(auth, u => { ready = true; paint(u); cbs.forEach(f => f(u)); 
 signInAnonymously(dAuth).catch(() => {});
 const token = async () => { if(!dAuth.currentUser) await signInAnonymously(dAuth); return dAuth.currentUser.getIdToken(); };
 
-/* ============ menu, reveal that replays forever, progress, spotlight, sparkles ============ */
+/* ============ menu, reveal, progress, spotlight, sparkles ============ */
 $('burger').onclick = () => { const o = $('drawer').classList.toggle('open'); $('burger').textContent = o ? '✕' : '☰'; };
 $('drawer').addEventListener('click', e => { if(e.target.closest('a')){ $('drawer').classList.remove('open'); $('burger').textContent = '☰'; } });
-const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('on', e.isIntersecting)), {threshold:.08, rootMargin:'0px 0px -30px 0px'});
+const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting) e.target.classList.add('on'); else if(!document.documentElement.classList.contains('modal-open')) e.target.classList.remove('on'); }), {threshold:.04, rootMargin:'0px 0px -20px 0px'});
 const watch = root => (root || document).querySelectorAll('.rv,.head').forEach(el => io.observe(el));
 watch();
 let tick = false;
-addEventListener('scroll', () => { if(tick) return; tick = true; requestAnimationFrame(() => { const h = document.documentElement; $('prog').style.transform = `scaleX(${scrollY / Math.max(1, h.scrollHeight - innerHeight)})`; tick = false; }); }, {passive:true});
+addEventListener('scroll', () => { if(tick || document.documentElement.classList.contains('modal-open')) return; tick = true; requestAnimationFrame(() => { const h = document.documentElement; $('prog').style.transform = `scaleX(${scrollY / Math.max(1, h.scrollHeight - innerHeight)})`; tick = false; }); }, {passive:true});
 if(matchMedia('(hover:hover)').matches){
   const spot = $('spot'); let mx = 0, my = 0, f = false;
   addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; if(f) return; f = true; requestAnimationFrame(() => { spot.style.transform = `translate3d(${mx}px,${my}px,0)`; f = false; }); }, {passive:true});
 }
 document.addEventListener('click', e => {
-  const lb = e.target.closest('[data-lb]'); if(lb){ $('lbi').src = lb.dataset.lb; $('lbc').textContent = lb.dataset.cap || ''; $('lb').classList.add('open'); }
+  const lb = e.target.closest('[data-lb]'); if(lb){ $('lbi').src = lb.dataset.lb; $('lbc').textContent = lb.dataset.cap || ''; openModal($('lb')); return; }
   if(matchMedia('(prefers-reduced-motion:reduce)').matches) return;
   const b = e.target.closest('.btn,.fab'); if(!b) return;
   for(let i=0;i<10;i++){ const s = document.createElement('i'), a = i/10*6.28, d = 40 + Math.random()*30; s.className = 'bst'; s.style.cssText = `left:${e.clientX}px;top:${e.clientY}px;--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d}px`; document.body.appendChild(s); setTimeout(() => s.remove(), 700); }
 });
-(function(){ /* gold dust: pre-rendered sprite, pauses when hidden */
+(function(){
   const cv = $('fx'), cx = cv.getContext('2d'); let W, H, raf; const P = [];
   const sp = document.createElement('canvas'); sp.width = sp.height = 32; const sc = sp.getContext('2d'), g = sc.createRadialGradient(16,16,0,16,16,16);
   g.addColorStop(0,'rgba(255,244,214,1)'); g.addColorStop(.3,'rgba(230,200,137,.75)'); g.addColorStop(1,'rgba(230,200,137,0)'); sc.fillStyle = g; sc.fillRect(0,0,32,32);
@@ -618,7 +637,7 @@ const save = () => ls.set('sl_chat', JSON.stringify(hist.slice(-60)));
 function ensureGreet(){ if(greeted) return; greeted = true; if(hist.length){ hist.forEach(m => mrow(m.r, m.t)); $('sg').style.display = 'none'; } else typeText(mrow('bot'), GREET); }
 const grow = () => { inp.style.height = 'auto'; inp.style.height = Math.min(inp.scrollHeight, 140) + 'px'; };
 const upd = () => { sendBtn.disabled = busy || !inp.value.trim(); };
-inp.addEventListener('input', () => { grow(); upd(); });   /* Enter makes a new line; only the send icon sends */
+inp.addEventListener('input', () => { grow(); upd(); });
 const strip = s => (s||'').replace(/<think>[\s\S]*?(<\/think>|$)/gi,'').replace(/\*\*([^*]+)\*\*/g,'$1').trim();
 async function send(q){
   q = (q || inp.value).trim(); if(!q || busy) return; busy = true; upd(); $('sg').style.display = 'none';
@@ -660,7 +679,7 @@ function tickSt(){ if(!on || !actx) return; setSt(actx.currentTime < playT - .05
 async function startCall(){
   if(on || connecting) return; connecting = true; lastRole = null; ui(true); setSt('Connecting...', 'Connecting');
   try{
-    actx = new AC({sampleRate:16000}); actx.resume();              /* inside the tap so phones allow audio */
+    actx = new AC({sampleRate:16000}); actx.resume();
     const [m, tk] = await Promise.all([navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true, noiseSuppression:true, autoGainControl:true}}), token()]);
     mic = m;
     ws = new WebSocket(`${WS}?token=${encodeURIComponent(tk)}&voice=Aoede`); ws.binaryType = 'arraybuffer';
@@ -710,14 +729,30 @@ $('muteBtn').onclick = () => { muted = !muted; if(mic) mic.getAudioTracks().forE
 setup(callP, () => endCall());
 $('cDel').onclick = e => { e.stopImmediatePropagation(); ct = []; ls.set('sl_call', '[]'); tr.innerHTML = EMPTY; lastRole = null; };
 
-const SL = { app, auth, API, WA, PHONE, openAuth, watch, photoOf, paint: () => paint(auth.currentUser), onUser: f => { cbs.push(f); if(ready) f(auth.currentUser); }, openChat: () => showP(chatP), openCall: () => showP(callP) };
+const SL = { app, auth, API, WA, PHONE, openAuth, openModal, closeModals, watch, photoOf, paint: () => paint(auth.currentUser), onUser: f => { cbs.push(f); if(ready) f(auth.currentUser); }, openChat: () => showP(chatP), openCall: () => showP(callP) };
 window.SL = SL;
 
-
-import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.12.4/firebase-firestore.js";
-const db = getFirestore(SL.app);
-const PH = [['KR2fsGLN','0039'],['cv1m0FFY','0040'],['HV92qq4Z','0043'],['BjhC62zB','0044'],['jD8h5y9V','0045'],['5H6SF6ck','0046'],['R3NLnNrY','0047'],['Ny5kr5h3','0048'],['JyG5BGVm','0049'],['Ff8gbNNf','0050'],['kVzFNqqt','0051'],['67gLVttv','0052'],['SnQrkggY','0053'],['mctyFtxX','0054'],['f3Jf0JnM','0055'],['CB8CmXxm','0056'],['8FjmrjQF','0057'],['2qMFdrr4','0058'],['TyFqjff0','0068'],['mcJN3BBV','0069'],['hJ6b8cc0','0073'],['5Yz5nT2B','0075'],['f3pj7DD8','0076'],['tZ6d2w4N','0078'],['LgMt7Dqd','0105(1)'],['YLw6VR4w','0106'],['HcM0BRkK','0107'],['8fVR34Fk','0108'],['Mf8745cG','0109'],['fSjchdXx','0112'],['zHSC1hWF','0113'],['rRC1L4Wg','0114'],['tnt3H6Pk','0115'],['Mfb78BR9','0116'],['jnQHrfN8','0117'],['wRdXP2tY','0118'],['n9Y4tm7B','0119']];
+/* ============ GALLERY ============ */
+/* Standalone product items (29 frames) */
+const PH = [
+ ['KR2fsGLN','0039'],['BjhC62zB','0044'],['jD8h5y9V','0045'],['Ff8gbNNf','0050'],
+ ['kVzFNqqt','0051'],['67gLVttv','0052'],['f3Jf0JnM','0055'],['CB8CmXxm','0056'],
+ ['8FjmrjQF','0057'],['2qMFdrr4','0058'],['TyFqjff0','0068'],['mcJN3BBV','0069'],
+ ['hJ6b8cc0','0073'],['5Yz5nT2B','0075'],['f3pj7DD8','0076'],['tZ6d2w4N','0078'],
+ ['LgMt7Dqd','0105(1)'],['YLw6VR4w','0106'],['HcM0BRkK','0107'],['8fVR34Fk','0108'],
+ ['Mf8745cG','0109'],['fSjchdXx','0112'],['zHSC1hWF','0113'],['rRC1L4Wg','0114'],
+ ['tnt3H6Pk','0115'],['Mfb78BR9','0116'],['jnQHrfN8','0117'],['wRdXP2tY','0118'],
+ ['n9Y4tm7B','0119']
+];
 const KNOWN = {'0044':'Rings and bangles','0076':'Glasses','0105(1)':'Beading and accessories','0113':'Wristwatches','0117':'Jewelry'};
+
+/* People wearing items / styled looks (6 frames: 0040, 0043, 0046, 0047, 0048, 0049) */
+const WORN = [
+ ['cv1m0FFY','0040'],['HV92qq4Z','0043'],['5H6SF6ck','0046'],
+ ['R3NLnNrY','0047'],['Ny5kr5h3','0048'],['JyG5BGVm','0049']
+];
+
+/* Makeup looks (9 frames: original 7 + 0053, 0054) */
 const GLAM = [
  ['https://i.postimg.cc/tgVC1rRC/TNUi-WKUj-VVvi-SHx-S9Kc-Ylvzo9P6T7Ji-Ryki7mc-Hh.png','Walk-in studio glam'],
  ['https://i.postimg.cc/FKcNF7Gv/s-Myj-TRl-Ncv4c-K0dw-Pk0ff8e-Ur-QFgc2E3Am-Qc-LOlk.jpg','Birthday glam'],
@@ -725,35 +760,61 @@ const GLAM = [
  ['https://i.postimg.cc/vTPd298K/Lg-RFC0u-A2USk0kjx-Cm-FTq223FFci-Qy-Bv0TR1l-W1o.jpg','Editorial glam'],
  ['https://i.postimg.cc/02QvMtZp/QGe-Qe3BJ0y-CXCa-Kztq-VNe-Yqv1M2uj-AHMMDPl98U9.jpg','Nude or simple glam'],
  ['https://i.postimg.cc/ncPJvvPb/ua1BJAgfa80oh-ZEHEjv-Xd-Zg1ppp0v-Wuy-D4QEGL45.jpg','Touch-up'],
- ['https://i.postimg.cc/VNyPhzwn/Yq-H7RAcw-Rc-Fn-OP5b5s6Et-GZVMBvem-Wh-Ido-Sm-HBm-U.png','Bridal and court wedding glam']];
-const ALL = PH.map(([id, n]) => ({type:'item', url:`https://i.postimg.cc/${id}/IMG-20260601-WA${n}.jpg`, code:'No. ' + n.replace('(1)', ''), label:KNOWN[n] || ''}))
-  .concat(GLAM.map((g, i) => ({type:'glam', url:g[0], code:'Look ' + String(i + 1).padStart(2, '0'), label:g[1]})));
-$('hp').textContent = `${ALL.length} frames of jewelry, watches, glasses, beading and glam. Tap any piece to see it up close and request it.`;
+ ['https://i.postimg.cc/VNyPhzwn/Yq-H7RAcw-Rc-Fn-OP5b5s6Et-GZVMBvem-Wh-Ido-Sm-HBm-U.png','Bridal and court wedding glam'],
+ ['https://i.postimg.cc/SnQrkggY/IMG-20260601-WA0053.jpg','Signature makeup glam'],
+ ['https://i.postimg.cc/mctyFtxX/IMG-20260601-WA0054.jpg','Soft makeup glam']
+];
 
-const card = i => { const f = ALL[i]; return `<div class="cd rv" data-r="z"><figure class="it" data-i="${i}"><img loading="lazy" decoding="async" src="${f.url}" alt="${esc(f.label || f.code)}"/><figcaption><span>${f.code}</span>${f.label ? `<b>${esc(f.label)}</b>` : ''}</figcaption></figure><button class="gt" data-get="${i}">${f.type === 'glam' ? 'Book this look' : 'Get item'}</button></div>`; };
+const ALL = PH.map(([id, n]) => ({type:'item', url:`https://i.postimg.cc/${id}/IMG-20260601-WA${n}.jpg`, code:'No. ' + n.replace('(1)', ''), label:KNOWN[n] || ''}))
+  .concat(WORN.map(([id, n]) => ({type:'look', url:`https://i.postimg.cc/${id}/IMG-20260601-WA${n}.jpg`, code:'Look ' + n, label:'Styled look'})))
+  .concat(GLAM.map((g, i) => ({type:'glam', url:g[0], code:'Glam ' + String(i + 1).padStart(2, '0'), label:g[1]})));
+
+$('hp').textContent = `${ALL.length} frames of jewelry, watches, glasses, beading, styled looks and makeup glam. Tap any piece to see it up close.`;
+
+const btnLabel = t => t === 'glam' ? 'Book this look' : (t === 'look' ? 'Enquire about look' : 'Get item');
+const card = i => { const f = ALL[i]; return `<div class="cd rv" data-r="z"><figure class="it" data-i="${i}"><img loading="lazy" decoding="async" src="${f.url}" alt="${esc(f.label || f.code)}"/><figcaption><span>${f.code}</span>${f.label ? `<b>${esc(f.label)}</b>` : ''}</figcaption></figure><button class="gt" data-get="${i}">${btnLabel(f.type)}</button></div>`; };
 const rng = (a, b) => Array.from({length: b - a}, (_, k) => a + k);
 const chap = (id, no, title, sub, inner, cnt) => `<section class="cs" id="${id}"><div class="wrap"><div class="ch rv"><span>Chapter ${no}</span><i></i><span>${cnt} frames</span></div><div class="ct rv"><h2>${title}</h2><p>${sub}</p></div>${inner}</div></section>`;
-$('chs').innerHTML =
-  chap('c1', 'I', 'Opening Scene', 'The first frames of the shoot. Tap any piece to see it full size.', `<div class="mo">${rng(0, 18).map(card).join('')}</div>`, 18) +
-  chap('c2', 'II', 'The Close-Up', 'Slide through the details.', `<div class="fsw"><div class="fs">${rng(18, 24).map(card).join('')}</div></div>`, 6) +
-  chap('c3', 'III', 'Spotlight', 'One piece takes center stage.', `<div class="spl"><div>${card(24)}</div><div class="sm">${rng(25, 29).map(card).join('')}</div></div>`, 5) +
-  chap('c4', 'IV', 'The Final Cut', 'The last frames of the collection.', `<div class="mo">${rng(29, 37).map(card).join('')}</div>`, 8) +
-  chap('c5', 'V', 'The Glam Reel', 'Our makeup looks, ready to book.', `<div class="fsw"><div class="fs">${rng(37, 44).map(card).join('')}</div></div>`, 7);
 
-/* reels: YouTube loads on tap, your own mp4 files play in place */
+$('chs').innerHTML =
+  chap('c1', 'I', 'Opening Scene', 'The first frames of the collection. Tap any piece to see it full size.', `<div class="mo">${rng(0, 12).map(card).join('')}</div>`, 12) +
+  chap('c2', 'II', 'The Close-Up', 'Slide through the details.', `<div class="fsw"><div class="fs">${rng(12, 18).map(card).join('')}</div></div>`, 6) +
+  chap('c3', 'III', 'Spotlight', 'One piece takes center stage.', `<div class="spl"><div>${card(18)}</div><div class="sm">${rng(19, 23).map(card).join('')}</div></div>`, 5) +
+  chap('c4', 'IV', 'The Final Cut', 'The finishing pieces in the collection.', `<div class="gr3">${rng(23, 29).map(card).join('')}</div>`, 6) +
+  chap('c5', 'V', 'Styled & Worn', 'Clients and models wearing Sunmmy Luxe pieces. Tap any look to ask about the pieces featured.', `<div class="gr3">${rng(29, 35).map(card).join('')}</div>`, 6) +
+  chap('c6', 'VI', 'The Glam Reel', 'Our makeup looks, ready to book.', `<div class="fsw"><div class="fs">${rng(35, 44).map(card).join('')}</div></div>`, 9);
+
+/* reels: YouTube swaps button cleanly to div+iframe on tap; local mp4 files play inline */
 const YT = [['PGtdZ5n0tNU','Reel 01'],['lYqpMFC6iTs','Reel 02'],['-b4qpfseLOY','Makeup and Styling'],['UP8XKHRa0-Q','Accessories']];
 const LV = [['videos/VID-20260601-WA0128.mp4','Reel 05'],['videos/VID-20260601-WA0086.mp4','Reel 06'],['videos/VID-20260601-WA0082.mp4','Reel 07'],['videos/VID-20260601-WA0032.mp4','Reel 08']];
-$('vg').innerHTML = YT.map(v => `<div class="vwc rv" data-r="z"><button class="vid" data-v="${v[0]}" aria-label="Play ${v[1]}"><img loading="lazy" src="https://i.ytimg.com/vi/${v[0]}/hqdefault.jpg" alt=""/><span class="pl">▶</span></button><div class="vl">${v[1]}</div></div>`).join('')
+$('vg').innerHTML = YT.map(v => `<div class="vwc rv" data-r="z"><button class="vid" type="button" data-v="${v[0]}" data-title="${v[1]}" aria-label="Play ${v[1]}"><img loading="lazy" src="https://i.ytimg.com/vi/${v[0]}/hqdefault.jpg" alt=""/><span class="pl">▶</span></button><div class="vl">${v[1]}</div></div>`).join('')
   + LV.map(v => `<div class="vwc rv" data-r="z"><div class="vid"><video controls playsinline preload="metadata" src="${v[0]}#t=0.5"></video></div><div class="vl">${v[1]}</div></div>`).join('');
 $('vg').addEventListener('error', e => { if(e.target.tagName === 'VIDEO'){ const w = e.target.closest('.vwc'); if(w) w.remove(); } }, true);
 $('vg').addEventListener('play', e => { document.querySelectorAll('#vg video').forEach(v => { if(v !== e.target) v.pause(); }); }, true);
-document.addEventListener('click', e => { const v = e.target.closest('[data-v]'); if(!v) return;
-  v.innerHTML = `<iframe src="https://www.youtube.com/embed/${v.dataset.v}?autoplay=1&rel=0&playsinline=1&modestbranding=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`; v.removeAttribute('data-v'); });
+document.addEventListener('click', e => {
+  const v = e.target.closest('[data-v]'); if(!v) return;
+  const wrap = document.createElement('div');
+  wrap.className = 'vid';
+  const f = document.createElement('iframe');
+  f.src = `https://www.youtube.com/embed/${v.dataset.v}?autoplay=1&rel=0&playsinline=1`;
+  f.title = v.dataset.title || 'Sunmmy Luxe reel';
+  f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+  f.referrerPolicy = 'strict-origin-when-cross-origin';
+  f.allowFullscreen = true;
+  wrap.appendChild(f);
+  v.replaceWith(wrap);
+});
 
 /* viewer */
 let cur = 0; const vw = $('vw');
-function showV(i){ cur = (i + ALL.length) % ALL.length; const f = ALL[cur]; $('vi').src = f.url; $('vc').textContent = f.code + (f.label ? ' | ' + f.label : '') + '  |  Frame ' + (cur + 1) + ' of ' + ALL.length; $('vget').textContent = f.type === 'glam' ? 'Book this look' : 'Get this item'; }
-function openV(i){ showV(i); vw.classList.add('open'); document.documentElement.classList.add('modal-open'); }
+function showV(i){
+  cur = (i + ALL.length) % ALL.length;
+  const f = ALL[cur];
+  $('vi').src = f.url;
+  $('vc').textContent = f.code + (f.label ? ' | ' + f.label : '') + '  |  Frame ' + (cur + 1) + ' of ' + ALL.length;
+  $('vget').textContent = f.type === 'glam' ? 'Book this look' : (f.type === 'look' ? 'Enquire about this look' : 'Get this item');
+}
+function openV(i){ showV(i); openModal(vw); }
 $('vp').onclick = () => showV(cur - 1); $('vn').onclick = () => showV(cur + 1);
 document.addEventListener('keydown', e => { if(!vw.classList.contains('open')) return; if(e.key === 'ArrowRight') showV(cur + 1); if(e.key === 'ArrowLeft') showV(cur - 1); });
 let sx = 0; vw.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, {passive:true});
@@ -762,14 +823,26 @@ $('vget').onclick = () => getItem(cur);
 $('chs').addEventListener('click', e => { const g = e.target.closest('[data-get]'); if(g) return getItem(+g.dataset.get); const f = e.target.closest('.it'); if(f) openV(+f.dataset.i); });
 $('askD').onclick = () => SL.openChat();
 
-/* request an item */
+/* request an item or enquire about a styled look */
 const rmsg = (t, ok) => { const m = $('rm'); m.textContent = t || ''; m.className = 'amsg' + (t ? (ok ? ' ok' : ' err') : ''); };
 function getItem(i){
-  const f = ALL[i]; if(f.type === 'glam'){ location.href = 'profile.html#book'; return; }
-  vw.classList.remove('open'); const t = f.code + (f.label ? ' | ' + f.label : '');
-  $('rqi').src = f.url; $('rqt').textContent = t; $('ritem').value = t; $('rimg').value = f.url; $('rsub').value = 'Item request: ' + t; rmsg('');
-  const u = auth.currentUser; if(u){ if(!$('rn').value) $('rn').value = u.displayName || ''; if(!$('re').value) $('re').value = u.email || ''; }
-  $('reqM').classList.add('open'); document.documentElement.classList.add('modal-open');
+  const f = ALL[i]; if(f.type === 'glam'){ closeModals(); location.href = 'profile.html#book'; return; }
+  vw.classList.remove('open');
+  const isLook = f.type === 'look';
+  const t = f.code + (f.label ? ' | ' + f.label : '');
+  $('rqi').src = f.url;
+  $('reqTitle').textContent = isLook ? 'Enquire about this look' : 'Request this item';
+  $('rqt').textContent = t;
+  $('ritem').value = t;
+  $('rimg').value = f.url;
+  $('rsub').value = (isLook ? 'Styled look enquiry: ' : 'Item request: ') + t;
+  $('rnotes').placeholder = isLook
+    ? 'Which piece from this look would you like? (e.g. necklace, earrings, outfit, beading)'
+    : 'Colour, size, delivery location or anything else';
+  rmsg('');
+  const u = auth.currentUser;
+  if(u){ if(!$('rn').value) $('rn').value = u.displayName || ''; if(!$('re').value) $('re').value = u.email || ''; }
+  openModal($('reqM'));
 }
 $('rf').onsubmit = async e => {
   e.preventDefault(); const f = e.target; $('rs').disabled = true; rmsg('Sending...');
@@ -781,11 +854,14 @@ $('rf').onsubmit = async e => {
   rmsg('Request sent! Sunmmy will get back to you shortly.', true); f.reset(); $('rs').disabled = false; setTimeout(closeModals, 2600);
 };
 
-/* running timecode in the hero */
+/* running timecode in the hero (pauses while hidden or modal open) */
 const T0 = Date.now(), p2 = n => String(n).padStart(2, '0');
-setInterval(() => { const ms = Date.now() - T0; $('tc').textContent = `${p2(Math.floor(ms/3600000))}:${p2(Math.floor(ms/60000)%60)}:${p2(Math.floor(ms/1000)%60)}:${p2(Math.floor(ms%1000/41.7))}`; }, 83);
+setInterval(() => {
+  if(document.hidden || document.documentElement.classList.contains('modal-open')) return;
+  const ms = Date.now() - T0;
+  $('tc').textContent = `${p2(Math.floor(ms/3600000))}:${p2(Math.floor(ms/60000)%60)}:${p2(Math.floor(ms/1000)%60)}:${p2(Math.floor(ms%1000/41.7))}`;
+}, 125);
 SL.watch();
-
 </script>
 </body>
 </html>
